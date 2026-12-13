@@ -24,42 +24,23 @@
 - **区域录屏**默认生成适合分享的 H.264 MP4，最高 1080p、30 fps。录制结束后可先预览，再复制到聊天窗口或另存文件。需要保留 Retina 文字细节或高速画面时，可切换到原画质 MP4，按选区原始分辨率录制，最高 60 fps。另支持无声 GIF 动图。
 - **原生双语、外观自适应与安全自更新**支持语言和外观跟随系统，也可即时切换简体中文或 English、浅色或深色外观。应用内更新使用 Ed25519 验证签名。
 
-## 安装方式（macOS 13+ / Apple Silicon）
+## 安装与升级
 
-### 方式一：Homebrew 安装（推荐，Homebrew 7+）
+**macOS 13 及以上 · Apple Silicon 和 Intel**
+
+[下载 Capo 0.1.6 通用安装包](https://github.com/MistRipple/capo-releases/releases/download/v0.1.6/Capo-v0.1.6-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.6) · [查看最新版](https://github.com/MistRipple/capo-releases/releases/latest)
+
+两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Capo.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
+
+**使用 Homebrew 安装**
 
 ```bash
-# 1. 添加 Tap 并按最小权限仅信任 capo
 brew tap MistRipple/tap
 brew trust --cask mistripple/tap/capo
-
-# 2. 安装 Capo
-brew install --cask MistRipple/tap/capo
-
-# 3. 移除隔离标记（当前为免费本地签名，未购买 Apple 公证证书）
-xattr -dr com.apple.quarantine /Applications/Capo.app
+brew install --cask mistripple/tap/capo
 ```
 
-**升级：**
-```bash
-brew update && brew upgrade --cask MistRipple/tap/capo && xattr -dr com.apple.quarantine /Applications/Capo.app
-```
-
-**卸载：**
-```bash
-# 卸载应用并停止后台自启项
-brew uninstall --cask capo
-
-# 若需同时清除本地配置与缓存数据
-brew uninstall --cask --zap capo
-```
-
-### 方式二：手动下载 DMG
-
-前往 [Releases](https://github.com/MistRipple/capo-releases/releases/latest) 下载 `Capo-v*-arm64.dmg`，拖入「应用程序」后执行一次：
-```bash
-xattr -dr com.apple.quarantine /Applications/Capo.app
-```
+升级用 `brew upgrade --cask mistripple/tap/capo`，卸载用 `brew uninstall --cask mistripple/tap/capo`。
 
 > **屏幕录制权限说明**：首次截屏、滚动截图或录屏时，macOS 会请求「屏幕与系统音频录制」权限。若未来通过本地签名版本升级后权限失效，请在「系统设置 → 隐私与安全性 → 屏幕与系统音频录制」中取消勾选并重新勾选 **Capo** 即可恢复。
 
@@ -105,6 +86,28 @@ xattr -dr com.apple.quarantine /Applications/Capo.app
 | 原画质 MP4 | 选区原始分辨率，超出编码器上限时等比缩小 | 可选 15、30 或 60 fps，H.264 或 HEVC |
 | GIF 动图 | 长边最多 1280 像素 | 最高 15 fps，无声 |
 
+录制前会检查设备对所选编码参数的支持情况。实际帧率受设备、选区和负载影响。编码过载时预览会提示跳帧，4K60 录制可能无法保持满帧。
+
 ## 反馈与建议
 
 欢迎在本仓库 [Issues](https://github.com/MistRipple/capo-releases/issues/new/choose) 中提交 Bug 反馈或新功能建议。
+
+---
+
+## English
+
+Capture, annotate and pin screenshots, recognize text, and record a selected area. Allow screen recording when prompted. Actual recording frame rate depends on hardware and load.
+
+### Installation
+
+[Download Capo 0.1.6 for macOS](https://github.com/MistRipple/capo-releases/releases/download/v0.1.6/Capo-v0.1.6-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.6) · [Latest release](https://github.com/MistRipple/capo-releases/releases/latest)
+
+The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Capo.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
+
+```bash
+brew tap MistRipple/tap
+brew trust --cask mistripple/tap/capo
+brew install --cask mistripple/tap/capo
+```
+
+To upgrade, run `brew upgrade --cask mistripple/tap/capo`. To uninstall, run `brew uninstall --cask mistripple/tap/capo`.
