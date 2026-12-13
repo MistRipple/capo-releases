@@ -28,7 +28,7 @@
 
 **macOS 13 及以上 · Apple Silicon 和 Intel**
 
-[下载 Capo 0.1.6 通用安装包](https://github.com/MistRipple/capo-releases/releases/download/v0.1.6/Capo-v0.1.6-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.6) · [查看最新版](https://github.com/MistRipple/capo-releases/releases/latest)
+[下载 Capo 0.1.7 通用安装包](https://github.com/MistRipple/capo-releases/releases/download/v0.1.7/Capo-v0.1.7-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.7) · [查看最新版](https://github.com/MistRipple/capo-releases/releases/latest)
 
 两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Capo.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
 
@@ -100,7 +100,7 @@ Capture, annotate and pin screenshots, recognize text, and record a selected are
 
 ### Installation
 
-[Download Capo 0.1.6 for macOS](https://github.com/MistRipple/capo-releases/releases/download/v0.1.6/Capo-v0.1.6-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.6) · [Latest release](https://github.com/MistRipple/capo-releases/releases/latest)
+[Download Capo 0.1.7 for macOS](https://github.com/MistRipple/capo-releases/releases/download/v0.1.7/Capo-v0.1.7-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.7) · [Latest release](https://github.com/MistRipple/capo-releases/releases/latest)
 
 The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Capo.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
 
