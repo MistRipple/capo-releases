@@ -20,7 +20,7 @@
 - **截图标注**支持矩形、椭圆、箭头、画笔、马赛克、模糊、聚光、序号和文字，可用 `1` 至 `9` 切换。颜色栏有 8 色，线宽有 3 档，文字输入支持中文输入法，`⌘Z` 和 `⇧⌘Z` 可撤销、重做。
 - **截图内划字复制**用鼠标框选截图后，点工具栏的 OCR 或按 `⌘O`。识别框出现后，在文字上拖动选择片段，按 `⌘C` 复制。单击文字可选一行，`⌘A` 可全选。需要在普通文本中继续选择时，点「文本窗口」。识别由本机 macOS Vision 完成，支持简体中文、繁体中文和英文。等待时可按 `Esc` 返回截图。
 - **桌面置顶贴图（Pin）与本地 Vision OCR**：一键将截图或剪贴板图像钉在桌面最顶层，支持滚轮/触控板无级缩放、透明度调节、鼠标穿透锁定、阴影切换、拖出导出 PNG，以及右键/快捷键直接调用 macOS 本地 `Vision` 离线文字识别。
-- **通用滚动长截图**：无需浏览器插件，支持任意可滚动窗口边滚边自动对齐无缝拼接，实时缩略图预览并支持一键复制、保存或贴图。
+- **滚动长截图**。按 `⌥L` 选取区域，滚动时可查看拼接缩略图。点「完成」直接进入预览，支持滚动、缩放、标注和打码。拼接中断时，预览会标明已拼接部分。完成预览后可选择复制、保存或贴图，进入预览时不会改动剪贴板。
 - **区域录屏**默认生成适合分享的 H.264 MP4，最高 1080p、30 fps。录制结束后可先预览，再复制到聊天窗口或另存文件。需要保留 Retina 文字细节或高速画面时，可切换到原画质 MP4，按选区原始分辨率录制，最高 60 fps。另支持无声 GIF 动图。
 - **原生双语、外观自适应与安全自更新**支持语言和外观跟随系统，也可即时切换简体中文或 English、浅色或深色外观。应用内更新使用 Ed25519 验证签名。
 
@@ -28,7 +28,7 @@
 
 **macOS 13 及以上 · Apple Silicon 和 Intel**
 
-[下载 Capo 0.1.9 通用安装包](https://github.com/MistRipple/capo-releases/releases/download/v0.1.9/Capo-v0.1.9-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.9) · [查看最新版](https://github.com/MistRipple/capo-releases/releases/latest)
+[下载 Capo 0.1.10 通用安装包](https://github.com/MistRipple/capo-releases/releases/download/v0.1.10/Capo-v0.1.10-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.10) · [查看最新版](https://github.com/MistRipple/capo-releases/releases/latest)
 
 两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Capo.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
 
@@ -98,9 +98,11 @@ brew install --cask mistripple/tap/capo
 
 Capture, annotate and pin screenshots, recognize text, and record a selected area. Allow screen recording when prompted. Actual recording frame rate depends on hardware and load.
 
+Press `⌥L` and select an area for a scrolling capture. Click **Finish** to review, zoom, annotate or redact before copying, saving or pinning the image. If stitching stops early, the preview shows the captured portion without an extra prompt.
+
 ### Installation
 
-[Download Capo 0.1.9 for macOS](https://github.com/MistRipple/capo-releases/releases/download/v0.1.9/Capo-v0.1.9-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.9) · [Latest release](https://github.com/MistRipple/capo-releases/releases/latest)
+[Download Capo 0.1.10 for macOS](https://github.com/MistRipple/capo-releases/releases/download/v0.1.10/Capo-v0.1.10-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.10) · [Latest release](https://github.com/MistRipple/capo-releases/releases/latest)
 
 The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Capo.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
 
