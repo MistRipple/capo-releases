@@ -18,6 +18,7 @@
 
 - **截屏与窗口自动吸附**使用 `ScreenCaptureKit` 捕获 Display P3 广色域，macOS 15 及以上可选 HDR，支持多显示器混合 DPI、刘海屏与全屏空间。启动截图时会框出鼠标下最前面的窗口，鼠标停在空桌面时会框出当前屏幕。直接按 `⌘C` 即可复制框内画面，也可移动鼠标切换目标，或用 15×15 像素放大镜读取 RGB / Hex 颜色。
 - **截图标注**支持矩形、椭圆、箭头、画笔、马赛克、模糊、聚光、序号和文字，可用 `1` 至 `9` 切换。颜色栏有 8 色，线宽有 3 档，文字输入支持中文输入法，`⌘Z` 和 `⇧⌘Z` 可撤销、重做。
+- **一键截图文字识别**：按 `⌥O` 或从菜单栏选择「截图文字识别 (OCR)」，单击窗口或拖选区域，松手后自动识别并复制全文。
 - **截图内划字复制**用鼠标框选截图后，点工具栏的 OCR 或按 `⌘O`。识别框出现后，在文字上拖动选择片段，按 `⌘C` 复制。单击文字可选一行，`⌘A` 可全选。需要在普通文本中继续选择时，点「文本窗口」。识别由本机 macOS Vision 完成，支持简体中文、繁体中文和英文。等待时可按 `Esc` 返回截图。
 - **桌面置顶贴图（Pin）与本地 Vision OCR**：一键将截图或剪贴板图像钉在桌面最顶层，支持滚轮/触控板无级缩放、透明度调节、鼠标穿透锁定、阴影切换、拖出导出 PNG，以及右键/快捷键直接调用 macOS 本地 `Vision` 离线文字识别。
 - **滚动长截图**。按 `⌥L` 选择区域，滚动时可查看拼接缩略图。点击「完成并预览标注」，预览会在截图所在屏幕中央的浮窗中打开，可直接标注和打码，再选择复制、保存或贴图。默认「适宽」会随窗口大小调整，点「100%」或按 `⌘0` 查看原始像素，按 `⌘W` 关闭预览。缩放不改变导出分辨率。若拼接中断，预览会标明已拼接部分。桌面贴图按 `0` 恢复到 100%。
@@ -28,7 +29,7 @@
 
 **macOS 13 及以上 · Apple Silicon 和 Intel**
 
-[下载 Capo 0.1.12 通用安装包](https://github.com/MistRipple/capo-releases/releases/download/v0.1.12/Capo-v0.1.12-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.12) · [查看最新版](https://github.com/MistRipple/capo-releases/releases/latest)
+[下载 Capo 0.1.13 通用安装包](https://github.com/MistRipple/capo-releases/releases/download/v0.1.13/Capo-v0.1.13-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.13) · [查看最新版](https://github.com/MistRipple/capo-releases/releases/latest)
 
 两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Capo.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
 
@@ -46,11 +47,12 @@ brew install --cask mistripple/tap/capo
 
 ## 快捷键
 
-在设置中可以更改这四个全局快捷键。
+在设置中可以更改这五个全局快捷键。
 
 | 操作 | 默认快捷键 |
 | :--- | :--- |
 | 区域截图 | `⌥A` |
+| 截图文字识别（松手即复制全文） | `⌥O` |
 | 将剪贴板图片或文字贴到桌面 | `⌥S` |
 | 滚动长截图 | `⌥L` |
 | 区域录屏（MP4 / GIF） | `⌥R` |
@@ -98,11 +100,13 @@ brew install --cask mistripple/tap/capo
 
 Capture, annotate and pin screenshots, recognize text, and record a selected area. Allow screen recording when prompted. Actual recording frame rate depends on hardware and load.
 
+Press `⌥O` or choose **Capture Text (OCR)** from the menu bar. Click a window or drag to select a region; Capo recognizes and copies the text on release. In the screenshot editor, press `⌘O` to select just the text you need.
+
 Press `⌥L` and select an area for a scrolling capture. Click **Finish and Annotate** to open a centered, resizable window on the capture display. Annotate or redact the image before copying, saving or pinning it. **Fit Width** follows the window as you resize it. Click **100%** or press `⌘0` for actual pixels. Press `⌘W` to close the preview. Exports retain the original resolution. If stitching stops early, the preview labels the captured portion. On a desktop pin, press `0` to restore 100%.
 
 ### Installation
 
-[Download Capo 0.1.12 for macOS](https://github.com/MistRipple/capo-releases/releases/download/v0.1.12/Capo-v0.1.12-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.12) · [Latest release](https://github.com/MistRipple/capo-releases/releases/latest)
+[Download Capo 0.1.13 for macOS](https://github.com/MistRipple/capo-releases/releases/download/v0.1.13/Capo-v0.1.13-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/capo-releases/releases/tag/v0.1.13) · [Latest release](https://github.com/MistRipple/capo-releases/releases/latest)
 
 The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Capo.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
 
